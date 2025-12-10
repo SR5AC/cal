@@ -1,0 +1,149 @@
+/* ========== Base Styles ========== */
+body {
+  font-family: "Lato", sans-serif;
+  min-height: 100vh;
+  padding-bottom: 1.5rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  background-color: #9921e8;
+  background-image: linear-gradient(315deg, #9921e8 0%, #5f72be 74%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ========== Main Container ========== */
+.container {
+  background: #fff;
+  max-width: 32rem; /* 512px */
+  margin: 2.5rem auto;
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: padding 0.3s ease;
+}
+
+/* More padding on medium screens and up */
+@media (min-width: 768px) {
+  .container {
+    padding: 3rem;
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+}
+
+/* ========== Input ========== */
+.input-wrapper {
+  margin-bottom: 1.5rem;
+  background: #e5e7eb;
+  display: flex;
+  border-radius: 0.5rem;
+}
+
+.input-box {
+  width: 100%;
+  text-align: center;
+  font-size: 2.5rem;
+  padding: 0.75rem 0 0.75rem 0.75rem;
+  border: none;
+  border-bottom: 4px solid #d1d5db;
+  border-radius: 0.5rem;
+  background: #e5e7eb;
+  color: #374151;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.input-box:focus {
+  border-color: #9333ea;
+}
+
+/* Larger input font on bigger screens */
+@media (min-width: 768px) {
+  .input-box {
+    font-size: 3rem;
+  }
+}
+
+/* ========== Buttons ========== */
+.button-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  flex: 1 1 45%;
+  background-color: #9333ea;
+  color: #fff;
+  font-weight: bold;
+  font-size: 2rem;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:hover {
+  background-color: #7e22ce;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* Adjust button layout on larger screens */
+@media (min-width: 768px) {
+  .button-row {
+    flex-wrap: nowrap;
+  }
+
+  .btn {
+    flex: 1;
+    font-size: 2.5rem;
+  }
+}
+
+/* ========== Results ========== */
+.result-section {
+  margin-top: 2.5rem;
+}
+
+.result-box {
+  border: 2px dashed #ccc;
+  margin-top: 2.5rem;
+  padding: 1.25rem;
+  text-align: center;
+  font-size: 1.5rem;
+  border-radius: 0.5rem;
+}
+
+.operation-box {
+  background: #f3f4f6;
+  border: 2px solid #ccc;
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  text-align: center;
+  font-size: 1.5rem;
+  border-radius: 0.5rem;
+}
+
+/* Larger text on bigger screens */
+@media (min-width: 768px) {
+  .result-box,
+  .operation-box {
+    font-size: 1.75rem;
+  }
+}
+
+/* ========== Footer ========== */
+.footer {
+  max-width: 32rem;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  color: white;
+  padding-bottom: 1rem;
+}
