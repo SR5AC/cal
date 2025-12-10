@@ -1,31 +1,30 @@
-// Set a default starting value
+// Default starting value
 const defaultValue = 0;
 
-// Initialize the result with the default value
+// Initialize result with default value
 let result = defaultValue;
 
-// Array to store all operation logs
+// Array to store operation logs
 const logEnteries = [];
 
 //--------------------
 
-// Function to display the result and the operation description
+// Display the result and operation description
 function writeOutput(intialResult, inputValue, operand) {
-  // Create a string describing the operation (e.g., "5 + 3")
+  // Build a string describing the operation (e.g., "5 + 3")
   const operationDesc = `${intialResult} ${operand} ${inputValue}`;
 
-  // Show the current result (assumes writeResult is defined elsewhere)
+  // Show current result (requires writeResult function defined elsewhere)
   writeResult(result);
 
-  // Show the operation description (assumes writeOperation is defined elsewhere)
+  // Show operation description (requires writeOperation function defined elsewhere)
   writeOperation(operationDesc);
 }
 
 //--------------------
 
-// Function to create and store a log entry for each operation
+// Create and store a log entry for each operation
 function creatLogOutput(operationId, preResult, inputValue, finalResult) {
-  // Build a log object with details of the operation
   const logObject = {
     operation: operationId, // Type of operation (ADD, SUBTRACT, etc.)
     preResult: preResult, // Result before the operation
@@ -33,64 +32,76 @@ function creatLogOutput(operationId, preResult, inputValue, finalResult) {
     result: finalResult, // Result after the operation
   };
 
-  // Save the log object in the logEntries array
+  // Save log object in the array
   logEnteries.push(logObject);
 
-  // Print the log array to the console for debugging
+  // Print logs to console for debugging
   console.log(logEnteries);
 }
 
 //--------------------
 
-// Function to add input value to the current result
-function sum() {
+// Central function to handle all calculations
+function calculate(operation) {
   const intialResult = result; // Store current result before operation
-  inputValue = +inputElm.value; // Get input value from the input element
-  result = result + inputValue; // Perform addition
+  const inputValue = +inputElm.value; // Get input value from input element
 
-  writeOutput(intialResult, inputValue, "+"); // Display output
-  creatLogOutput("ADD", intialResult, inputValue, result); // Log the operation
+  // Validate operation type and input value
+  if (
+    (operation !== "ADD" &&
+      operation !== "SUBTRACT" &&
+      operation !== "MULTIPLY" &&
+      operation !== "DIVIDE") ||
+    !inputValue
+  ) {
+    alert("IT'S INVALID"); // Show error if invalid
+    return;
+  }
+
+  let operator; // Symbol of the operation
+
+  // Perform the correct operation
+  if (operation === "ADD") {
+    result = result + inputValue;
+    operator = "+";
+  } else if (operation === "SUBTRACT") {
+    result = result - inputValue;
+    operator = "-";
+  } else if (operation === "MULTIPLY") {
+    result = result * inputValue;
+    operator = "*";
+  } else if (operation === "DIVIDE") {
+    result = result / inputValue;
+    operator = "/";
+  }
+
+  // Display output and log the operation
+  writeOutput(intialResult, inputValue, operator);
+  creatLogOutput(operation, intialResult, inputValue, result);
 }
 
 //--------------------
 
-// Function to subtract input value from the current result
+// Wrapper functions for each operation
+function sum() {
+  calculate("ADD");
+}
+
 function subtract() {
-  const intialResult = result;
-  inputValue = +inputElm.value;
-  result = result - inputValue;
-
-  writeOutput(intialResult, inputValue, "-");
-  creatLogOutput("SUBTRACT", intialResult, inputValue, result);
+  calculate("SUBTRACT");
 }
 
-//--------------------
-
-// Function to multiply the current result by the input value
 function multiply() {
-  const intialResult = result;
-  inputValue = +inputElm.value;
-  result = result * inputValue;
-
-  writeOutput(intialResult, inputValue, "*");
-  creatLogOutput("MULTIPLY", intialResult, inputValue, result);
+  calculate("MULTIPLY");
 }
 
-//--------------------
-
-// Function to divide the current result by the input value
 function divide() {
-  const intialResult = result;
-  inputValue = +inputElm.value;
-  result = result / inputValue;
-
-  writeOutput(intialResult, inputValue, "/");
-  creatLogOutput("DIVIDE", intialResult, inputValue, result);
+  calculate("DIVIDE");
 }
 
 //--------------------
 
-// Event listeners for buttons (assumes addElm, minusElm, etc. are defined elsewhere)
+// Event listeners for buttons
 addElm.addEventListener("click", sum);
 minusElm.addEventListener("click", subtract);
 multiplyElm.addEventListener("click", multiply);
